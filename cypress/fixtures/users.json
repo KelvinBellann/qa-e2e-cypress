@@ -4,7 +4,7 @@
     "password": "secret_sauce"
   },
   "invalidUser": {
-    "username": "locked_out_user",
+    "username": "invalid_user",
     "password": "wrong_password"
   },
   "checkoutUser": {
