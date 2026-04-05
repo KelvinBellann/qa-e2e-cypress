@@ -1,0 +1,23 @@
+{
+  "name": "qa-e2e-cypress",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Projeto profissional de automacao E2E com Cypress, JavaScript e GitHub Actions usando Saucedemo.",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "test": "cypress run"
+  },
+  "keywords": [
+    "qa",
+    "automation",
+    "cypress",
+    "e2e",
+    "portfolio"
+  ],
+  "author": "QA Engineer",
+  "license": "MIT",
+  "devDependencies": {
+    "cypress": "^15.1.0"
+  }
+}
