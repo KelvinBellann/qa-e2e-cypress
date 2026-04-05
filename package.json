@@ -3,10 +3,19 @@
   "version": "1.0.0",
   "private": true,
   "description": "Projeto profissional de automacao E2E com Cypress, JavaScript e GitHub Actions usando Saucedemo.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KelvinBellann/qa-e2e-cypress.git"
+  },
+  "homepage": "https://github.com/KelvinBellann/qa-e2e-cypress#readme",
   "scripts": {
     "cy:open": "cypress open",
     "cy:run": "cypress run",
     "test": "cypress run"
+  },
+  "engines": {
+    "node": ">=20",
+    "npm": ">=10"
   },
   "keywords": [
     "qa",
