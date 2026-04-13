@@ -112,6 +112,29 @@ npm run cy:run
 npm test
 ```
 
+## Suite de seguranca
+
+Foi adicionada uma lane de seguranca com foco em checks de baixo ruido e manutencao simples para autenticacao, lockout, sessao e higiene de configuracao do repositorio.
+
+### Escopo coberto
+
+- `cypress/e2e/security`: auth invalida, usuario bloqueado e controle de sessao
+- `cypress/support/security.js`: payloads reutilizaveis
+- `scripts/security/repo-config-check.js`: prevencao de secrets hardcoded e `.env` versionado
+
+### Como executar
+
+```bash
+npm run test:security
+```
+
+### Limitacoes
+
+- Como o alvo padrao e um demo externo, a suite nao tenta validar de forma agressiva headers, rate limiting real de backend ou endpoints internos sem evidencia no repositorio
+- O uso recomendado continua sendo ambiente de teste controlado via `CYPRESS_BASE_URL`
+
+O mapeamento resumido usa OWASP Top 10 2025 como baseline e referencia ASVS/WSTG. Veja o plano completo em [SECURITY_TEST_PLAN.md](./SECURITY_TEST_PLAN.md).
+
 ## Variaveis de ambiente
 
 - `CYPRESS_BASE_URL`: URL base da aplicacao alvo.
@@ -131,6 +154,8 @@ Fluxo da pipeline:
 - instalacao com `npm ci`;
 - execucao da suite Cypress em modo headless;
 - upload de videos e screenshots quando ocorrer falha.
+
+Para execucao separada em CI/CD, o workflow `.github/workflows/security.yml` roda apenas a regressao de seguranca.
 
 Essa abordagem melhora a rastreabilidade de falhas e reforca a maturidade do projeto em um fluxo real de integracao continua.
 
